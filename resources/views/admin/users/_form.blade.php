@@ -1,6 +1,13 @@
 @csrf
 
 <div class="row g-4">
+  <div class="col-12">
+    <label class="form-label" for="role">Role</label>
+    <select id="role" name="role" class="form-select">
+      <option value="admin" @selected(old('role', $user?->role) !== 'superadmin')>Admin</option>
+      <option value="superadmin" @selected(old('role', $user?->role) === 'superadmin')>Superadmin</option>
+    </select>
+  </div>
   <div class="col-md-6">
     <label class="form-label" for="name">Name</label>
     <input type="text" id="name" name="name" value="{{ old('name', $user?->name) }}"

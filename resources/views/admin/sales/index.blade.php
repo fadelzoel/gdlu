@@ -11,6 +11,34 @@
     <p class="text-secondary mb-0">Check past sales. Use the filters to narrow the list.</p>
   </div>
 
+  @if ($errors->any())
+    <div class="alert alert-danger">{{ $errors->first() }}</div>
+  @endif
+
+  <form method="POST" action="{{ route('admin.sales.store') }}" class="card card-lg mb-6">
+    @csrf
+    <div class="card-body row g-2 align-items-end">
+      <div class="col-md-5">
+        <label class="form-label">Produk</label>
+        <select name="product_id" class="form-select" required>
+          <option value="">Pilih produk...</option>
+          @foreach ($products as $p)
+            <option value="{{ $p->id }}" @selected(old('product_id') == $p->id)>{{ $p->name }} ({{ $p->size }}, stok {{ $p->quantity }})</option>
+          @endforeach
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Jumlah</label>
+        <input type="number" name="quantity" min="1" value="{{ old('quantity', 1) }}" class="form-control" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Pelanggan</label>
+        <input name="customer_name" value="{{ old('customer_name') }}" maxlength="255" class="form-control" required>
+      </div>
+      <div class="col-md-2"><button class="btn btn-primary w-100">Catat</button></div>
+    </div>
+  </form>
+
   <!-- Totals for the current filter -->
   <div class="row g-6 mb-6">
     <div class="col-md-4">

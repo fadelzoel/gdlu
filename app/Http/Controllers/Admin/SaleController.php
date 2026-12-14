@@ -3,8 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Product;
 use App\Models\Sale;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class SaleController extends Controller
 {
@@ -29,6 +33,43 @@ class SaleController extends Controller
 
         $sales = $query->latest('sold_at')->paginate(10)->withQueryString();
 
-        return view('admin.sales.index', compact('sales', 'totals'));
+        return view('admin.sales.index', compact('sales', 'totals') + [
+            'products' => Product::where('quantity', '>', 0)->orderBy('name')->get(),
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'product_id'    => ['required', 'exists:products,id'],
+            'quantity'      => ['required', 'integer', 'min:1'],
+            'customer_name' => ['required', 'string', 'max:255'],
+        ]);
+
+        // sale and stock change succeed or fail together
+        DB::transaction(function () use ($data) {
+            $product = Product::lockForUpdate()->findOrFail($data['product_id']);
+
+            // conditional update, so stock never goes below zero
+            $updated = Product::whereKey($product->id)
+                ->where('quantity', '>=', $data['quantity'])
+                ->decrement('quantity', $data['quantity']);
+
+            if (! $updated) {
+                throw ValidationException::withMessages(['quantity' => 'Stok tidak cukup.']);
+            }
+
+            Sale::create($data + [
+                'invoice_no'   => 'INV-' . now()->format('ymd') . '-' . Str::upper(Str::random(6)),
+                'product_name' => $product->name,
+                'size'         => $product->size,
+                'color'        => $product->color,
+                'unit_price'   => $product->price,
+                'total_price'  => $product->price * $data['quantity'],
+                'sold_at'      => now(),
+            ]);
+        });
+
+        return back()->with('success', 'Penjualan dicatat dan stok dikurangi.');
     }
 }

@@ -37,6 +37,7 @@
             <tr>
               <th>Name</th>
               <th>Email</th>
+              <th>Role</th>
               <th>Created</th>
               <th class="text-end">Actions</th>
             </tr>
@@ -46,6 +47,7 @@
               <tr>
                 <td>{{ $user->name }}</td>
                 <td>{{ $user->email }}</td>
+                <td>{{ ucfirst($user->role) }}</td>
                 <td>{{ $user->created_at->format('d M Y') }}</td>
                 <td class="text-end">
                   <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-sm btn-white">Edit</a>
@@ -58,7 +60,7 @@
                 </td>
               </tr>
             @empty
-              <tr><td colspan="4" class="text-center text-secondary py-5">No users found.</td></tr>
+              <tr><td colspan="5" class="text-center text-secondary py-5">No users found.</td></tr>
             @endforelse
           </tbody>
         </table>

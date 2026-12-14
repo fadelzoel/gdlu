@@ -20,12 +20,15 @@
   <main class="main" id="products">
     <div class="section-header">
       <h2 class="section-title font-display">Shop Collection</h2>
-      <div class="filter-buttons">
+      <details class="filter-menu" id="filterMenu">
+        <summary>Filter: <span id="filterLabel">All</span> ▾</summary>
+        <div class="filter-buttons">
         <button type="button" class="filter-btn active" data-filter="all">All</button>
         @foreach (\App\Models\Product::CATEGORIES as $slug => $label)
           <button type="button" class="filter-btn" data-filter="{{ $slug }}">{{ $label }}</button>
         @endforeach
-      </div>
+        </div>
+      </details>
     </div>
 
     <div class="product-grid" id="productGrid">
@@ -46,4 +49,17 @@
       @endif
     </div>
   </main>
+
+  <dialog class="product-modal" id="productModal" aria-labelledby="mName">
+    <button type="button" class="modal-close" aria-label="Close">×</button>
+    <div id="mImage"></div>
+    <div class="modal-body">
+      <p class="product-category" id="mCategory"></p>
+      <h3 class="product-name" id="mName"></h3>
+      <p class="product-meta" id="mMeta"></p>
+      <p class="product-meta" id="mStock"></p>
+      <div id="mPrice" class="product-price"></div>
+      <div class="mobile-buy-btn" id="mBuy"></div>
+    </div>
+  </dialog>
 @endsection

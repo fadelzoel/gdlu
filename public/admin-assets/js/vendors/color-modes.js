@@ -73,8 +73,12 @@
          toggle.addEventListener("click", () => {
             const theme = toggle.getAttribute("data-bs-theme-value");
             setStoredTheme(theme);
-            setTheme(theme);
-            showActiveTheme(theme, true);
+            const apply = () => {
+               setTheme(theme);
+               showActiveTheme(theme, true);
+            };
+            // soft cross-fade instead of a sudden flash
+            document.startViewTransition ? document.startViewTransition(apply) : apply();
          });
       });
    });

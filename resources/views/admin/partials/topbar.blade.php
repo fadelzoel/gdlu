@@ -85,22 +85,26 @@
 
       <!-- User -->
       <li class="ms-3 dropdown">
-        <a href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <button type="button" class="btn btn-ghost d-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false">
           <img src="{{ asset('admin-assets/images/avatar/avatar-1.jpg') }}" alt="" class="avatar avatar-sm rounded-circle" />
-        </a>
-        <div class="dropdown-menu dropdown-menu-end dropdown-menu-md p-0">
-          <div class="d-flex gap-3 align-items-center border-dashed border-bottom px-4 py-4">
-            <img src="{{ asset('admin-assets/images/avatar/avatar-1.jpg') }}" alt="" class="avatar avatar-md rounded-circle" />
-            <div>
-              <h4 class="mb-0 fs-5">{{ auth()->user()->name ?? 'Admin' }}</h4>
-              <p class="mb-0 text-secondary small">{{ auth()->user()->email ?? 'admin@example.com' }}</p>
-            </div>
+          <span class="d-none d-sm-inline">Halo, {{ auth()->user()->name }}</span>
+          <i class="ti ti-chevron-down"></i>
+        </button>
+        <div class="dropdown-menu dropdown-menu-end dropdown-menu-md p-2">
+          <div class="px-3 py-2 border-bottom mb-2">
+            <strong>{{ auth()->user()->name }}</strong>
+            <div class="text-secondary small">{{ auth()->user()->email }}</div>
+            <span class="badge bg-success">{{ ucfirst(auth()->user()->role) }}</span>
           </div>
-          <div class="p-3 d-flex flex-column gap-1">
-            <a href="{{ route('admin.users.index') }}" class="dropdown-item d-flex align-items-center gap-2">
-              <i class="ti ti-users fs-5"></i><span>Admin Users</span>
-            </a>
-          </div>
+          <a href="{{ route('admin.profile') }}" class="dropdown-item"><i class="ti ti-user me-2"></i>Profil saya</a>
+          <a href="{{ route('shop.home') }}" class="dropdown-item"><i class="ti ti-home me-2"></i>Lihat toko</a>
+          @can('superadmin')
+            <a href="{{ route('admin.users.index') }}" class="dropdown-item"><i class="ti ti-users me-2"></i>Admin Users</a>
+          @endcan
+          <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button class="dropdown-item text-danger"><i class="ti ti-logout me-2"></i>Logout</button>
+          </form>
         </div>
       </li>
     </ul>

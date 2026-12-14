@@ -13,7 +13,7 @@
 @endphp
 
 <article class="product-card {{ $soldOut ? 'sold-out' : '' }}"
-  data-category="{{ $product->category }}" data-new="{{ $product->is_new && !$soldOut ? 1 : 0 }}">
+  data-category="{{ $product->category }}" data-stock="{{ $product->quantity }}" tabindex="0" data-new="{{ $product->is_new && !$soldOut ? 1 : 0 }}">
   <div class="product-image-wrapper">
     @if ($product->image_url)
       <img src="{{ $product->image_url }}" alt="{{ $product->name }}" class="product-image" loading="lazy">

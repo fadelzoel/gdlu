@@ -31,8 +31,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&display=swap" />
-<link rel="stylesheet" href="{{ asset('admin-assets/libs/simplebar/dist/simplebar.min.css') }}" />
-<link rel="stylesheet" href="{{ asset('admin-assets/libs/@tabler/icons-webfont/tabler-icons.min.css') }}" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simplebar@6.2.7/dist/simplebar.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
 
 <!-- Theme CSS -->
 <link rel="stylesheet" href="{{ asset('admin-assets/css/theme.css') }}" />
+
+<style>
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .6s; animation-timing-function: ease-in-out; }
+</style>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\DeletedItem;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -31,6 +32,7 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
+            'role'     => ['required', Rule::in(['admin', 'superadmin'])],
             'name'     => ['required', 'string', 'max:255'],
             'email'    => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
@@ -50,6 +52,7 @@ class UserController extends Controller
     public function update(Request $request, User $user)
     {
         $data = $request->validate([
+            'role'     => ['required', Rule::in(['admin', 'superadmin'])],
             'name'     => ['required', 'string', 'max:255'],
             'email'    => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'password' => ['nullable', 'string', 'min:6', 'confirmed'],
@@ -59,6 +62,10 @@ class UserController extends Controller
             $data['password'] = Hash::make($data['password']);
         } else {
             unset($data['password']); // blank = keep the old password
+        }
+
+        if ($user->is($request->user())) {
+            unset($data['role']); // you can't demote yourself, so one superadmin always remains
         }
 
         $user->update($data);
@@ -75,7 +82,7 @@ class UserController extends Controller
             return back()->with('error', 'You cannot delete your own account.');
         }
 
-        $user->delete();
+        DeletedItem::archive($user);
 
         return redirect()->route('admin.users.index')->with('success', 'Admin user deleted.');
     }

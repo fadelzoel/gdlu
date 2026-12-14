@@ -5,6 +5,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+    })();
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>@yield('title', $shopName . ' | STORE')</title>
@@ -35,6 +43,8 @@
         Contact Us
       </a>
 
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Ganti mode terang atau gelap">◐</button>
+
       <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
         <span></span>
         <span></span>
@@ -60,7 +70,7 @@
     <div class="footer-container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="{{ route('shop.home') }}" class="logo">MERCH GALLERY</a>
+          <a href="{{ route('shop.home') }}" class="logo">{{ $shopName }}</a>
           <p>Premium streetwear for the bold and fearless. Every piece tells a story.</p>
           <div class="social-links">
             <a href="{{ config('shop.instagram') ?: '#' }}" aria-label="Instagram">
@@ -88,10 +98,10 @@
         <div class="footer-section">
           <h4>Info</h4>
           <ul>
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Size Guide</a></li>
-            <li><a href="#">Shipping</a></li>
-            <li><a href="#">Returns</a></li>
+            <li><a href="{{ $waUrl }}?text={{ rawurlencode('Halo, saya ingin bertanya tentang About Us') }}" target="_blank" rel="noopener">About Us</a></li>
+            <li><a href="{{ $waUrl }}?text={{ rawurlencode('Halo, saya ingin bertanya tentang Size Guide') }}" target="_blank" rel="noopener">Size Guide</a></li>
+            <li><a href="{{ $waUrl }}?text={{ rawurlencode('Halo, saya ingin bertanya tentang Shipping') }}" target="_blank" rel="noopener">Shipping</a></li>
+            <li><a href="{{ $waUrl }}?text={{ rawurlencode('Halo, saya ingin bertanya tentang Returns') }}" target="_blank" rel="noopener">Returns</a></li>
           </ul>
         </div>
 
@@ -100,7 +110,7 @@
           <ul>
             <li><a href="{{ $waUrl }}" target="_blank" rel="noopener">WhatsApp</a></li>
             <li><a href="mailto:{{ config('shop.email') }}">Email Us</a></li>
-            <li><a href="#">FAQ</a></li>
+            <li><a href="{{ $waUrl }}?text={{ rawurlencode('Halo, saya ingin bertanya tentang FAQ') }}" target="_blank" rel="noopener">FAQ</a></li>
             <li><a href="{{ route('admin.dashboard') }}">Admin</a></li>
           </ul>
         </div>

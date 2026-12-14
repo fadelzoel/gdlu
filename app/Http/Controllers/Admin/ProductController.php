@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\DeletedItem;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -75,10 +76,9 @@ class ProductController extends Controller
 
     public function destroy(Product $product)
     {
-        if ($product->image) {
-            Storage::disk('public')->delete($product->image);
-        }
-        $product->delete();
+        // The image file is kept so the product can be recovered later.
+        // sale_ids remembers which sales belonged to it (the database clears that link).
+        DeletedItem::archive($product, ['sale_ids' => $product->sales()->pluck('id')->all()]);
 
         return redirect()->route('admin.products.index')->with('success', 'Product deleted.');
     }

@@ -5,7 +5,13 @@
     ['label' => 'Products',      'icon' => 'ti-shirt',            'route' => 'admin.products.index', 'active' => 'admin.products.*'],
     ['label' => 'Sales History', 'icon' => 'ti-receipt',          'route' => 'admin.sales.index',    'active' => 'admin.sales.*'],
     ['label' => 'Admin Users',   'icon' => 'ti-users',            'route' => 'admin.users.index',    'active' => 'admin.users.*'],
+    ['label' => 'Deleted Items', 'icon' => 'ti-trash',            'route' => 'admin.deleted.index',  'active' => 'admin.deleted.*'],
+    ['label' => 'Lihat Toko',    'icon' => 'ti-home',             'route' => 'shop.home',            'active' => 'shop.home'],
   ];
+
+  if (! auth()->user()->can('superadmin')) {
+    $menu = array_filter($menu, fn ($item) => $item['route'] !== 'admin.users.index');
+  }
 @endphp
 
 <div id="miniSidebar">
